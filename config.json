@@ -1,0 +1,39 @@
+{
+  "interval_seconds": 30,
+  "grace_seconds": 60,
+  "use_window_check": true,
+  "notifications": false,
+  "always_kill": ["libinput-debug-events"],
+  "protect_processes": [
+    "code", "opencode", "chromium", "chrome", "firefox",
+    "Xorg", "systemd", "xfce", "picom", "Thunar",
+    "xfdesktop", "xfce4-panel", "xfce4-taskmanager",
+    "qterminal", "dbus", "polkitd", "NetworkManager",
+    "wpa_supplicant", "lightdm", "kworker", "kdamond",
+    "kswapd", "discord", "slack", "spotify", "xfwm4",
+    "xfce4-session", "xfce4-notifyd", "xfce4-power-manager"
+  ],
+  "rules": [
+    {
+      "parent": "studio",
+      "window_class": "jetbrains-studio",
+      "children": ["GradleDaemon"]
+    },
+    {
+      "parent": "code",
+      "window_class": "Code",
+      "children": ["node", "npm"]
+    },
+
+    {
+      "parent": "chromium",
+      "window_class": "chromium",
+      "children": ["chromium"]
+    },
+    {
+      "parent": "discord",
+      "window_class": "discord",
+      "children": ["discord"]
+    }
+  ]
+}
